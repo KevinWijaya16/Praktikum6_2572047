@@ -1,0 +1,248 @@
+<!-- 2572047 - Kevin Wijaya -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda – 2572047</title>
+    <style>
+        *{ 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: Arial; 
+        }
+
+        body{
+            display: grid;
+            grid-template-columns: 180px 1fr 220px;
+            grid-template-rows: auto auto 1fr auto;
+            min-height: 100vh;
+            grid-template-areas: 
+                "header header header"
+                "topnav topnav topnav"
+                "filter agenda-list pengumuman"
+                "footer footer footer";
+        }
+
+        .header{
+            grid-area: header;
+            background-color: #1a3c5e;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .topnav{
+            grid-area: topnav;
+            background-color: #2c5f8a;
+            display: flex;
+            flex-direction: column;
+            padding: 10px 30px;
+        }
+
+        .topnav a{
+            color: white;
+            padding: 12px 20px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .topnav a:hover{
+            background-color: #1a3c5e;
+        }
+
+        .filter{
+            grid-area: filter;
+            background-color: #f0f4f8;
+            border-right: 1px solid #ccc;
+            padding: 20px;
+
+        }
+
+        .filter .item-list li{
+            padding: 10px;
+            border-radius: 6px;
+            list-style: none;
+        }
+
+        .filter .item-list li:hover{
+           background-color: #dce8f5;
+        }
+
+        .agenda-list{
+            grid-area: agenda-list;
+            background-color: white;
+            padding: 20px;
+        }
+
+        .agenda-list .agenda-card{
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px ;
+            margin-bottom: 14px;
+        }
+
+        .agenda-list .agenda-card .tanggal{
+            color: #888;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .agenda-list .agenda-card h3{
+            margin-bottom: 8px;
+        }
+
+        .agenda-list .agenda-card p{
+            margin-bottom: 12px;
+        }
+
+        .agenda-list .agenda-card .kategori-seminar{
+            background-color: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 20px;
+            padding: 3px 8px;
+        }
+
+        .agenda-list .agenda-card .kategori-workshop{
+            background-color: #dcfce7;
+            color: #16a34a;
+            border-radius: 20px;
+            padding: 3px 8px;
+        }
+
+        .agenda-list .agenda-card .kategori-lomba{
+            background-color: #fef9c3;
+            color: #ca8a04;
+            border-radius: 20px;
+            padding: 3px 8px;
+        }
+
+        .pengumuman{
+            grid-area: pengumuman;
+            background-color: #fffbeb;
+            border-left: 1px solid  #fcd34d;
+            padding: 20px;
+        }
+
+        .pengumuman li{
+            padding: 10px 0;
+            border-bottom: 1px solid #fde68a;
+            list-style: none;
+        }
+
+        @media (min-width: 600px) {
+            .topnav {
+                flex-direction: row;
+            }
+        }
+
+        @media (max-width: 900px) {
+            body {
+                grid-template-columns: 180px 1fr;
+                grid-template-areas:
+                    "header header"
+                    "topnav topnav"
+                    "filter agenda-list"
+                    "footer footer";
+            }
+
+            .pengumuman {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "header"
+                    "topnav"
+                    "agenda-list"
+                    "footer";
+            }
+
+            .topnav {
+                flex-direction: column;
+            }
+
+            .filter{
+                display: none;
+            }
+        }
+
+        .footer{
+            grid-area: footer;
+            background-color: #1a3c5e;
+            color: gray;
+            text-align: center;
+            padding: 12px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 2572047 - Kevin Wijaya -->
+    <div class="header">
+        <h1>Agenda Kampus</h1>
+        <p>Portal Kegiatan Mahasiswa</p>
+    </div>
+
+    <div class="topnav">
+        <a href="#">Beranda</a>
+        <a href="#">Agenda</a>
+        <a href="#">Organisasi</a>
+        <a href="#">Pengumuman</a>
+        <a href="#">Kontak</a>
+    </div>
+
+    <div class="filter">
+        <h3>Filter Kategori</h3>
+        <ul class="item-list">
+            <li>Seminar</li>
+            <li>Workshop</li>
+            <li>Lomba</li>
+            <li>Olahraga</li>
+            <li>Seni & Budaya</li>
+        </ul>
+    </div>
+
+    <main class="agenda-list">
+        <div class="agenda-card">
+            <span class="tanggal">12 April 2026</span>
+            <h3>Seminar AI & Future of Work</h3>
+            <p>Aula Gedung A, 09.00 - 12.00 WIB</p>
+            <span class="kategori-seminar">Seminar</span>
+        </div>
+
+        <div class="agenda-card">
+            <span class="tanggal">12 April 2026</span>
+            <h3>Seminar AI & Future of Work</h3>
+            <p>Aula Gedung A, 09.00 - 12.00 WIB</p>
+            <span class="kategori-workshop">Workshop</span>
+        </div>
+
+        <div class="agenda-card">
+            <span class="tanggal">12 April 2026</span>
+            <h3>Seminar AI & Future of Work</h3>
+            <p>Aula Gedung A, 09.00 - 12.00 WIB</p>
+            <span class="kategori-lomba">Lomba</span>
+        </div>
+    </main>
+
+    <div class="pengumuman">
+        <h3>Pengumuman Terbaru</h3>
+        <ul>
+            <li>Pendaftaran UKM dibuka</li>
+            <li>Libur Nasional 14 April</li>
+            <li>Beasiswa Prestasi 2026</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2026 2572047 Kevin Wijaya . All rights reserved.</p>
+    </div>
+</body>
+</html>
